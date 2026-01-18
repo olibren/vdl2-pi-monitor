@@ -1,0 +1,15 @@
+[Unit]
+Description=VDL2 Aviation Monitor
+After=network.target
+
+[Service]
+Type=simple
+User=admin
+ExecStart=/home/admin/vdl2-monitor/monitor.sh
+Restart=always
+RestartSec=10
+Environment="VDL2_DATA_DIR=/home/admin/vdl2-data"
+Environment="VDL2_GAIN=49.6"
+
+[Install]
+WantedBy=multi-user.target
